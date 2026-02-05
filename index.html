@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg,#ffe6f0,#ffd1dc);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.container {
+  position: relative;
+}
+
+h1 {
+  color: #e91e63;
+  font-size: 2.2rem;
+  text-shadow: 0 0 10px pink;
+}
+
+.buttons {
+  margin-top: 25px;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: #ff4d6d;
+  color: white;
+}
+
+#noBtn {
+  background: #ff8fab;
+  color: white;
+  position: absolute;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Floating hearts */
+.floating-heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to   { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Burst hearts */
+.burst {
+  position: absolute;
+  font-size: 22px;
+  animation: burst 1.2s ease-out forwards;
+}
+
+@keyframes burst {
+  to {
+    transform: translate(var(--x), var(--y)) scale(0);
+    opacity: 0;
+  }
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: red;
+  animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+  from { transform: translateY(-20px); opacity: 1; }
+  to   { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Final screen */
+#final {
+  display: none;
+}
+
+#final h1 {
+  font-size: 2.5rem;
+}
+
+@media (max-width:600px){
+  h1 { font-size: 1.6rem; }
+  button { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+  <h1 id="typing"></h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes 💖</button>
+    <button id="noBtn" style="top:60px; left:55%">No 😢</button>
+  </div>
+</div>
+
+<div id="final">
+  <h1>💞 I Love You 💞</h1>
+  <p>You just made my day 🥰</p>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+// Typing effect
+const text = "💓 Will you be my Valentine? 💓";
+let i = 0;
+const typing = document.getElementById("typing");
+(function type(){
+  if(i < text.length){
+    typing.innerHTML += text.charAt(i++);
+    setTimeout(type,80);
+  }
+})();
+
+// Floating hearts
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "floating-heart";
+  h.innerText = "❤️";
+  h.style.left = Math.random()*100 + "vw";
+  h.style.animationDuration = 4 + Math.random()*3 + "s";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7000);
+},300);
+
+// No button dodge
+const noTexts = ["No 😢","Sure? 🥺","Please 💔","Think again 😏","You can't 😈"];
+let n = 0;
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", ()=>{
+  noBtn.innerText = noTexts[n++ % noTexts.length];
+  noBtn.style.left = Math.random()*(window.innerWidth-100)+"px";
+  noBtn.style.top  = Math.random()*(window.innerHeight-100)+"px";
+});
+
+// Yes button
+document.getElementById("yesBtn").onclick = () => {
+  document.getElementById("music").play();
+
+  // Burst hearts
+  for(let i=0;i<30;i++){
+    const b = document.createElement("div");
+    b.className = "burst";
+    b.innerText = "💖";
+    b.style.left = "50%";
+    b.style.top = "50%";
+    b.style.setProperty("--x",(Math.random()*400-200)+"px");
+    b.style.setProperty("--y",(Math.random()*400-200)+"px");
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),1200);
+  }
+
+  // Confetti
+  for(let i=0;i<80;i++){
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random()*100+"vw";
+    c.style.background = `hsl(${Math.random()*360},70%,60%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+
+  // Final screen
+  setTimeout(()=>{
+    document.getElementById("main").style.display="none";
+    document.getElementById("final").style.display="block";
+  },2500);
+
+  // Auto loop
+  setTimeout(()=>location.reload(),12000);
+};
+</script>
+
+</body>
+</html>
